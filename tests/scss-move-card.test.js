@@ -32,6 +32,19 @@ test( 'the move card wraps instead of squeezing its text', () => {
 	expect( rulesFor( '.mhmprokit-lic-move' ) ).toMatch( /flex-wrap:\s*wrap/ );
 } );
 
+test( 'in the narrow column layout the basis is not a height', () => {
+	const narrow = [
+		...css.matchAll(
+			/@media[^{]*max-width:\s*782px[^{]*\{([\s\S]*?)\n\}/g
+		),
+	]
+		.map( ( m ) => m[ 1 ] )
+		.join( '\n' );
+	expect( narrow ).toMatch(
+		/\.mhmprokit-lic-move > div:first-child\s*\{[^}]*flex-basis:\s*auto/
+	);
+} );
+
 test( 'the text column keeps a basis and may shrink below its content', () => {
 	const text = rulesFor( '.mhmprokit-lic-move > div:first-child' );
 	expect( text ).toMatch( /flex:\s*1 1 \d+(\.\d+)?em/ );

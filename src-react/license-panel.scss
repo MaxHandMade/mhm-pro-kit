@@ -946,6 +946,11 @@
 		padding: 18px 20px;
 	}
 
+	// In the column the 18em basis would be a height: a gap under the text.
+	.mhmprokit-lic-move > div:first-child {
+		flex-basis: auto;
+	}
+
 	.mhmprokit-lic-move__long {
 		display: none;
 	}
