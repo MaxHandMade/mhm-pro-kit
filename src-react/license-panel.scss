@@ -461,12 +461,14 @@
 
 .mhmprokit-lic-move {
 	display: flex;
+	flex-wrap: wrap; // the open confirmation drops below the text instead of squeezing it
 	gap: 20px;
 	align-items: center;
 	padding: 20px 32px;
 
 	> div:first-child {
-		flex: 1;
+		flex: 1 1 18em;
+		min-width: 0;
 	}
 
 	h2 {
