@@ -134,6 +134,10 @@ Things to know:
   (not less: iOS Safari zooms into a field under 16px): a 30-character key ran
   121px past the field at 320px, now 62px; 81px at 360px, now 22px; 0 from
   390px (a 19-character key fitted before and after).
+- **The move card wraps** (0.2.4): opening the deactivate confirmation no
+  longer squeezes the card's text to a word or two per line; the text keeps a
+  18em basis and the confirmation drops below it when the row is short. Closed,
+  the card is unchanged.
 - **`expiresTodayPill` applies only at `days_left === 0`**: an unknown count
   (null, missing) keeps `expiringPill`. A date `format.date` cannot print
   drops `expiringText` / `expiredText` like a missing one.

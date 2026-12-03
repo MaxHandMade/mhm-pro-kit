@@ -461,12 +461,14 @@
 
 .mhmprokit-lic-move {
 	display: flex;
+	flex-wrap: wrap; // the open confirmation drops below the text instead of squeezing it
 	gap: 20px;
 	align-items: center;
 	padding: 20px 32px;
 
 	> div:first-child {
-		flex: 1;
+		flex: 1 1 18em;
+		min-width: 0;
 	}
 
 	h2 {
@@ -942,6 +944,11 @@
 	.mhmprokit-lic-move,
 	.mhmprokit-lic-other {
 		padding: 18px 20px;
+	}
+
+	// In the column the 18em basis would be a height: a gap under the text.
+	.mhmprokit-lic-move > div:first-child {
+		flex-basis: auto;
 	}
 
 	.mhmprokit-lic-move__long {
