@@ -17,7 +17,7 @@ code out of it.
 		{ "type": "vcs", "url": "https://github.com/MaxHandMade/mhm-pro-kit" }
 	],
 	"require": {
-		"mhm/ui-core": "^0.23",
+		"mhm/ui-core": "^0.29",
 		"mhm/pro-kit": "^0.2"
 	}
 }
