@@ -33,5 +33,15 @@
 	"peerDependencies": {
 		"@wordpress/element": ">=6",
 		"@wordpress/date": ">=5"
+	},
+	"overrides": {
+		"copy-webpack-plugin": {
+			"serialize-javascript": "^7.1.5"
+		},
+		"markdownlint-cli": "^0.50.1",
+		"glob@10 || 13": "^14.0.9",
+		"test-exclude": {
+			"minimatch": "^11.0.21"
+		}
 	}
 }
