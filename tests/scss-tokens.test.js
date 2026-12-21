@@ -38,7 +38,7 @@ const NAMED = (
 	'turquoise violet wheat white whitesmoke yellow yellowgreen'
 ).split( ' ' );
 const NAMED_RE = new RegExp(
-	`(?<![\w-])(?:${ NAMED.join( '|' ) })(?![\w-])`,
+	`(?<![\\w-])(?:${ NAMED.join( '|' ) })(?![\\w-])`,
 	'gi'
 );
 
@@ -162,6 +162,13 @@ test( 'the gate leaves token mixes, keywords and token names alone (0.3)', () =>
 	expect( violations( '.tan-box .white-label{display:block}' ) ).toEqual(
 		[]
 	);
+} );
+
+test( 'a colour name inside a longer word is not a colour', () => {
+	expect( violations( '.a{animation-name:standard}' ) ).toEqual( [] );
+	expect( violations( '.a{animation-name:shared}' ) ).toEqual( [] );
+	expect( violations( '.a{animation-name:red_pulse}' ) ).toEqual( [] );
+	expect( violations( '.a{border:1px solid red}' ) ).toEqual( [ 'red' ] );
 } );
 
 test( 'license-panel.scss uses tokens only', () => {
